@@ -1,0 +1,27 @@
+﻿@model BeFitApp.Models.ExerciseType
+
+@{
+    ViewData["Title"] = "Szczegóły";
+}
+
+<h1>@Model.Name</h1>
+
+<div class="mb-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edytuj</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Usuń</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Wróć</a>
+</div>
+
+@if (Model.Exercises.Any())
+{
+    <h3>Ćwiczenia</h3>
+    <ul>
+        @foreach (var exercise in Model.Exercises)
+        {
+            <li>@exercise.Sets x @exercise.Reps (@exercise.Weight kg)</li>
+        }
+    </ul>
+}

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<BeFitApp.Models.Exercise>
+
+@{
+    ViewData["Title"] = "Moje Ćwiczenia";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Typ</th>
+                <th>Serie</th>
+                <th>Powtórzenia</th>
+                <th>Ciężar</th>
+                <th>Sesja</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ExerciseType.Name</td>
+                    <td>@item.Sets</td>
+                    <td>@item.Reps</td>
+                    <td>@item.Weight kg</td>
+                    <td>@item.TrainingSession.SessionDate.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edytuj</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Brak ćwiczeń.</div>
+}

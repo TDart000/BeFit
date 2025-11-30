@@ -1,0 +1,58 @@
+﻿@model BeFitApp.Models.TrainingSession
+
+@{
+    ViewData["Title"] = "Szczegóły sesji";
+}
+
+<h1>Sesja z @Model.SessionDate.ToString("dd.MM.yyyy HH:mm")</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Data</dt>
+    <dd class="col-sm-10">@Model.SessionDate.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt class="col-sm-2">Czas</dt>
+    <dd class="col-sm-10">@Model.DurationMinutes minut</dd>
+</dl>
+
+<div class="mb-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edytuj</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Usuń</a>
+    <a asp-action="Index" class="btn btn-secondary">Wróć</a>
+</div>
+
+<h3>Ćwiczenia w tej sesji</h3>
+
+@if (Model.Exercises.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Typ</th>
+                <th>Serie</th>
+                <th>Powtórzenia</th>
+                <th>Ciężar</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var exercise in Model.Exercises)
+            {
+                <tr>
+                    <td>@exercise.ExerciseType.Name</td>
+                    <td>@exercise.Sets</td>
+                    <td>@exercise.Reps</td>
+                    <td>@exercise.Weight kg</td>
+                    <td>
+                        <a asp-controller="Exercises" asp-action="Edit" asp-route-id="@exercise.Id" class="btn btn-warning btn-sm">Edytuj</a>
+                        <a asp-controller="Exercises" asp-action="Delete" asp-route-id="@exercise.Id" class="btn btn-danger btn-sm">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Brak ćwiczeń.</div>
+}
+
+<a asp-controller="Exercises" asp-action="Create" class="btn btn-success">Dodaj ćwiczenie</a>

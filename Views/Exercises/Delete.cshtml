@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Statystyki";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row mb-3">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Razem ćwiczeń</h5>
+                <h2>@ViewBag.TotalExercises</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Typy ćwiczeń</h5>
+                <h2>@ViewBag.ExerciseTypes.Count</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Liczba ćwiczeń per typ</h3>
+
+@if (ViewBag.ExerciseTypes.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Typ</th>
+                <th>Liczba</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.ExerciseTypes)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Count</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Brak danych.</div>
+}
+
+<h3 class="mt-4">Najczęściej ćwiczone</h3>
+
+@if (ViewBag.MostExercised.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Typ</th>
+                <th>Liczba wykonań</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.MostExercised)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Count</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Brak danych.</div>
+}

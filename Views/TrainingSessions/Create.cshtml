@@ -1,0 +1,34 @@
+﻿@model BeFitApp.Models.TrainingSession
+
+@{
+    ViewData["Title"] = "Dodaj sesję";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="SessionDate" class="form-label">Data</label>
+        <input asp-for="SessionDate" type="datetime-local" class="form-control" required />
+        <span asp-validation-for="SessionDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DurationMinutes" class="form-label">Czas (min)</label>
+        <input asp-for="DurationMinutes" type="number" class="form-control" required />
+        <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
